@@ -9,6 +9,8 @@ export default function App(){
         <View style={styles.container}>
             <Text style={styles.mainTitle}>หน้าแรก</Text>
             <Button title="ไปหน้า 2" onPress={() => router.navigate('/square')}/>
+            <Button title="ไปหน้า 3" onPress={() => router.navigate('/time')}/>
+
         </View>
     )
 }

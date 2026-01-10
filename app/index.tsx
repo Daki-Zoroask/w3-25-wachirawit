@@ -1,37 +1,56 @@
+// 1. นำเข้า Component พื้นฐานจาก react-native เพื่อใช้สร้างหน้าจอและปุ่มกด
 import { View, Text, Button, StyleSheet, TextInput } from "react-native";
-import { useRouter } from "expo-router";
+// 2. นำเข้า useRouter จาก expo-router เพื่อใช้เป็นระบบนำทางเปลี่ยนหน้าไปมาใน App
+import { useRouter } from "expo-router"; 
 
+// 3. ประกาศฟังก์ชันหลักของหน้าจอชื่อ App (หน้าแรก) และส่งออก (export) ไปใช้งาน
 export default function App(){
 
-    const router = useRouter()
+    // 4. สร้างตัวแปร router โดยใช้ Hook useRouter เพื่อเอาไว้เรียกคำสั่ง .navigate()
+    const router = useRouter() 
 
+    // 5. ส่วนที่ส่งโครงสร้างหน้าจอไปวาดบนมือถือ (Return UI)
     return(
+        // 6. View ชั้นนอกสุดทำหน้าที่เป็น Container หลักของทั้งหน้าจอ
         <View style={styles.container}>
+            
+            {/* 7. Text แสดงคำว่า "หน้าแรก" โดยดึงสไตล์มาจาก mainTitle */}
             <Text style={styles.mainTitle}>หน้าแรก</Text>
+            
+            {/* 8. View ที่ทำหน้าที่เป็น "กล่องหุ้มปุ่ม" เพื่อให้จัดระยะห่างระหว่างปุ่มได้ง่าย */}
             <View style={styles.buttonWrapper}>
-                <Button title="ไปหน้า 2" onPress={() => router.navigate('/square')}/>
-                <Button title="ไปหน้า 3" onPress={() => router.navigate('/time')}/>
+                 
+                {/* 9. ปุ่มกดที่ 1: เมื่อกด (onPress) จะสั่งให้ router พาวิ่งไปที่ไฟล์ในโฟลเดอร์ชื่อ /square */}
+                <Button title="ไปหน้าคำนวณพื้นที่สีเหลี่ยม" onPress={() => router.navigate('/square')}/>
+                
+                {/* 10. ปุ่มกดที่ 2: เมื่อกดจะสั่งให้ router พาวิ่งไปที่ไฟล์ในโฟลเดอร์ชื่อ /time */}
+                <Button title="ไปหน้าคำนวณเวลา" onPress={() => router.navigate('/time')}/>
+                
             </View>
         </View>
     )
 }
 
+// 11. ส่วนการสร้าง StyleSheet เพื่อกำหนดสถาปัตยกรรมความสวยงาม (เหมือน CSS ในเว็บ)
 const styles = StyleSheet.create({
+    // 12. สไตล์ของกล่องใหญ่ (หน้าจอหลัก)
     container:{
-        flex: 1,
-        backgroundColor:"#f0f2f5", // เปลี่ยนเป็นสีเทาอ่อนๆ
-        justifyContent:"center",
-        alignItems:"center",
-        gap: 20
+        flex: 1,                 // 13. สั่งให้จองพื้นที่เต็มหน้าจอมือถือ ไม่ให้เหลือขอบขาว
+        backgroundColor:"#f0f2f5", // 14. กำหนดสีพื้นหลังเป็นเทาอ่อนสว่างๆ
+        justifyContent:"center",  // 15. จัดวางของข้างในทั้งหมดให้อยู่กึ่งกลางในแนวตั้ง
+        alignItems:"center",      // 16. จัดวางของข้างในทั้งหมดให้อยู่กึ่งกลางในแนวนอน
+        gap: 20,                  // 17. เว้นระยะห่างระหว่าง "หัวข้อ" กับ "กลุ่มปุ่ม" ให้ห่างกัน 20 หน่วย
     },
+    // 18. สไตล์ของหัวข้อตัวหนังสือ
     mainTitle:{
-        fontSize:40, // ขยายขนาด
-        fontWeight:"bold", // ปรับเป็นตัวหนา
-        color: "#333",
-        marginBottom: 20
+        fontSize:40,             // 19. กำหนดขนาดตัวอักษรให้ใหญ่พิเศษ (40 หน่วย)
+        fontWeight:"bold",        // 20. กำหนดให้ตัวหนังสือมีความหนา (Bold)
+        color: "#333",           // 21. สีตัวอักษรเป็นเทาเข้มเกือบดำเพื่อให้มองเห็นชัด
+        marginBottom: 20         // 22. ดันระยะห่างจากขอบด้านล่างตัวหนังสือออกมาอีก 20 หน่วย
     },
+    // 23. สไตล์ของกล่องจัดการปุ่ม
     buttonWrapper: {
-        width: '60%',
-        gap: 15 // เพิ่มระยะห่างระหว่างปุ่ม
+        width: '60%',            // 24. บังคับให้ปุ่มกว้างแค่ 60% ของความกว้างหน้าจอ (ไม่ให้ปุ่มยาวไป)
+        gap: 15,                  // 25. สั่งให้ "ปุ่มที่ 1" กับ "ปุ่มที่ 2" ยืนห่างกัน 15 หน่วย
     }
 })
